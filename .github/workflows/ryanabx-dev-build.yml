@@ -60,7 +60,7 @@ jobs:
             ryanabx-dev
           labels: |
             org.opencontainers.image.title=ryanabx-dev
-            org.opencontainers.image.version=${{ matrix.version }}
+            org.opencontainers.image.version=45
             org.opencontainers.image.description=ryanabx-dev
 
       # Build image using Buildah action

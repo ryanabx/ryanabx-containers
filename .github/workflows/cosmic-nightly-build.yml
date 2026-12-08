@@ -59,7 +59,7 @@ jobs:
             cosmic-nightly
           labels: |
             org.opencontainers.image.title=cosmic-nightly
-            org.opencontainers.image.version=${{ matrix.version }}
+            org.opencontainers.image.version=45
             org.opencontainers.image.description=cosmic-nightly
 
       # Build image using Buildah action

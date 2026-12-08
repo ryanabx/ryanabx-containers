@@ -76,7 +76,7 @@ jobs:
             ryanabx-kinoite
           labels: |
             org.opencontainers.image.title=ryanabx-kinoite
-            org.opencontainers.image.version=${{ matrix.version }}
+            org.opencontainers.image.version=45
             org.opencontainers.image.description=ryanabx-kinoite
 
       # Build image using Buildah action
