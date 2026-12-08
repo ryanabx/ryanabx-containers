@@ -1,6 +1,11 @@
 #!/bin/bash
 # Install packages
 #
+# Fail on the first error: a failed step (e.g. a package rename that breaks
+# the dnf swap below) must fail the image build instead of being masked by
+# the last command in the script.
+set -euo pipefail
+#
 # A single dnf transaction keeps repo metadata loading and dependency
 # resolution to a single pass. deltarpm is disabled because delta RPMs
 # only speed up in-place system upgrades, not fresh installs.
