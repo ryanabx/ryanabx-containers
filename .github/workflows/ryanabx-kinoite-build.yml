@@ -10,6 +10,14 @@ on:
       - 'Containerfiles/install_packages.sh'
       - 'Containerfiles/install_nvidia.sh'
       - '.github/workflows/ryanabx-kinoite-build.yml'
+  # Validate pull requests with a build (the push/login/sign steps are
+  # already guarded against pull_request events).
+  pull_request:
+    paths:
+      - 'Containerfiles/ryanabx-kinoite.Containerfile'
+      - 'Containerfiles/install_packages.sh'
+      - 'Containerfiles/install_nvidia.sh'
+      - '.github/workflows/ryanabx-kinoite-build.yml'
   schedule:
     - cron: "0 15 * * *" # 3pm UTC everyday (timed against official fedora container pushes)
 

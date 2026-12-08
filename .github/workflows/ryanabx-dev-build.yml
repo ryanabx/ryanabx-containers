@@ -9,6 +9,13 @@ on:
       - 'Containerfiles/ryanabx-dev.Containerfile'
       - 'Containerfiles/install_packages.sh'
       - '.github/workflows/ryanabx-dev-build.yml'
+  # Validate pull requests with a build (the push/login/sign steps are
+  # already guarded against pull_request events).
+  pull_request:
+    paths:
+      - 'Containerfiles/ryanabx-dev.Containerfile'
+      - 'Containerfiles/install_packages.sh'
+      - '.github/workflows/ryanabx-dev-build.yml'
   schedule:
     - cron: "0 15 * * *" # 3pm UTC everyday (timed against official fedora container pushes)
 

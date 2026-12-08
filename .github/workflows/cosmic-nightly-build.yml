@@ -8,6 +8,12 @@ on:
     paths:
       - 'Containerfiles/cosmic-nightly.Containerfile'
       - '.github/workflows/cosmic-nightly-build.yml'
+  # Validate pull requests with a build (the push/login/sign steps are
+  # already guarded against pull_request events).
+  pull_request:
+    paths:
+      - 'Containerfiles/cosmic-nightly.Containerfile'
+      - '.github/workflows/cosmic-nightly-build.yml'
   schedule:
     - cron: "0 15 * * *" # 3pm UTC everyday (timed against official fedora container pushes)
 
