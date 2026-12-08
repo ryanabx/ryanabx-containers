@@ -50,13 +50,25 @@ jobs:
       # Cache buildah layer storage and dnf metadata between runs.
       # Buildah's layer cache keys the first layer on the base image's digest,
       # so a republished base image still busts the cache correctly.
+      #
+      # actions/cache only *saves* on a key miss, so a pure content-hash key
+      # would restore the first save forever and never refresh the cached
+      # base image / dnf metadata. Include the date in the key so each day
+      # misses, falls back to the previous cache via restore-keys, and saves
+      # a fresh entry (stale entries age out of GitHub's LRU cache quota).
+      - name: Cache date
+        id: cache_date
+        run: echo "date=$(date -u +%F)" >> "$GITHUB_OUTPUT"
+
       - name: Cache buildah storage
         uses: actions/cache@v5
         with:
           path: |
             $HOME/.local/share/containers/storage
             $HOME/.cache/dnf
-          key: buildah-dev-${{ hashFiles('Containerfiles/ryanabx-dev.Containerfile', 'Containerfiles/install_packages.sh') }}
+          key: buildah-dev-${{ hashFiles('Containerfiles/ryanabx-dev.Containerfile', 'Containerfiles/install_packages.sh') }}-${{ steps.cache_date.outputs.date }}
+          restore-keys: |
+            buildah-dev-${{ hashFiles('Containerfiles/ryanabx-dev.Containerfile', 'Containerfiles/install_packages.sh') }}-
 
       # Build metadata
       - name: Image Metadata
