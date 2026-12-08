@@ -156,7 +156,7 @@ Like `ryanabx-kinoite`, this is a full
 [rpm-ostree](https://github.com/coreos/rpm-ostree) OS image:
 
 ```shell
-sudo ostree admin deploy --image=ghcr.io/ryanabx/cosmic-nightly:latest
+sudo rpm-ostree rebase ostree-unverified-registry:ghcr.io/ryanabx/cosmic-nightly:latest
 ```
 
 ---
