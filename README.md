@@ -163,8 +163,14 @@ sudo rpm-ostree rebase ostree-unverified-registry:ghcr.io/ryanabx/cosmic-nightly
 
 # Verifying Signatures
 
+> [!WARNING]
+> Signing is currently **disabled** — the cosign steps in
+> [`.github/workflows/`](.github/workflows) are commented out, so the
+> published images are *not* signed. This section describes how signatures
+> will work once those steps are re-enabled.
+
 Every image published by the workflows in [`.github/workflows/`](.github/workflows)
-is signed with [cosign](https://docs.sigstore.dev/cosign) using
+will be signed with [cosign](https://docs.sigstore.dev/cosign) using
 [keyless Sigstore](https://docs.sigstore.dev/overview): the signature is made
 with GitHub's OIDC identity for this repository (no long-lived signing key),
 and is stored as a sibling OCI artifact next to the image on GHCR.
@@ -173,10 +179,15 @@ Verify a signature with:
 
 ```shell
 cosign verify \
-  --certificate-identity ".*ryanabx-containers.*" \
-  --certificate-oidc-issuer "https://github.com" \
+  --certificate-identity-regexp 'https://github\.com/ryanabx/ryanabx-containers/\.github/workflows/.*' \
+  --certificate-oidc-issuer 'https://token.actions.githubusercontent.com' \
   ghcr.io/ryanabx/ryanabx-kinoite:latest
 ```
+
+(Note: `--certificate-identity` requires an exact match; use
+`--certificate-identity-regexp` for the pattern above. The OIDC issuer for
+GitHub Actions is `https://token.actions.githubusercontent.com`, not
+`https://github.com`.)
 
 Replace the image reference as needed (`ryanabx-dev`, `cosmic-nightly`). A
 successful run prints the embedded GitHub certificate, which includes the
@@ -195,8 +206,9 @@ repository and workflow that produced the image. Verify against a digest
 
 - Container definitions live in [`Containerfiles/`](Containerfiles/).
 - CI workflows live in [`.github/workflows/`](.github/workflows); images
-  are rebuilt on push and on a daily cron, published to GHCR, and signed
-  with keyless Sigstore (see [Verifying Signatures](#verifying-signatures)).
+  are rebuilt on push, on pull requests, and on a daily cron, and
+  published to GHCR (keyless Sigstore signing is currently disabled — see
+  [Verifying Signatures](#verifying-signatures)).
 - Notes on building rpm-ostree images locally with `bootc` live in
   [`docs/notes.md`](docs/notes.md).
 
