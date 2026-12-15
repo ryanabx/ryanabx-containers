@@ -78,6 +78,7 @@ packages=(
     tcpdump
     dos2unix
     yamllint
+    sshpass
     # TCP Connections (Used for mobile linux dev)
     telnet nmap-ncat
     # VPN
